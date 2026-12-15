@@ -1,0 +1,17 @@
+{
+  "name": "digitus-glove-v2",
+  "private": true,
+  "scripts": {
+    "build": "esbuild sim/main.js --bundle --minify --legal-comments=linked --outfile=sim/glove.js && npm run build:print",
+    "build:print": "node print/generate.mjs && esbuild print/viewer.js --bundle --minify --legal-comments=linked --outfile=print/preview.js"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "fflate": "^0.8.4",
+    "manifold-3d": "^4.0.0",
+    "playwright-core": "1.56.1"
+  }
+}

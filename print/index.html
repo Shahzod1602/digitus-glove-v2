@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digitus · Robot barmoqlari</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html#robot">Digitus <span>Glove v2</span></a>
+  <a href="../index.html#robot">← Qo‘l simulyatori</a>
+</header>
+<main>
+  <div class="intro">
+    <h1>Robot barmoqlari</h1>
+    <p>Barmoqni tanlang, bo‘g‘imlarini bukib ko‘ring va chop etish uchun STL fayllarini yuklab oling.</p>
+  </div>
+  <div class="layout">
+    <div class="viewport">
+      <div id="scene" role="img" aria-label="Yig‘ilgan barmoqning 3D modeli"></div>
+      <div class="view-tools">
+        <span>Sudrab aylantiring</span>
+        <button id="reset" type="button">Ko‘rinishni tiklash</button>
+      </div>
+    </div>
+    <section class="panel" aria-labelledby="controls-title">
+      <h2 id="controls-title">Barmoqni sinash</h2>
+      <label for="finger">Barmoq</label>
+      <select id="finger" disabled></select>
+      <div class="range-heading">
+        <label for="bend">Bukilish</label>
+        <output id="percent" for="bend">0%</output>
+      </div>
+      <input id="bend" type="range" min="0" max="100" value="0" disabled>
+      <dl>
+        <div><dt>Bo‘g‘im burchaklari</dt><dd id="angles">–</dd></div>
+        <div><dt>Segment uzunliklari</dt><dd id="lengths">–</dd></div>
+        <div><dt>To‘g‘ri holatdagi uzunlik</dt><dd id="length">–</dd></div>
+      </dl>
+      <p id="status" role="status" hidden></p>
+      <div class="downloads">
+        <a class="primary" href="digitus-fingers.zip" download>STL to‘plamini yuklab olish ↓</a>
+        <a href="README.md">Chop etish va yig‘ish yo‘riqnomasi ↗</a>
+        <p>Sinov uchun <a href="stl/base.stl" download>asos</a> va <a href="stl/index-1.stl" download>ko‘rsatkichning birinchi segmenti</a> yetarli.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="preview.js" defer></script>
+</body>
+</html>

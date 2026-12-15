@@ -1,0 +1,4 @@
+node_modules/
+__pycache__/
+firmware/ram4/build/
+firmware/ram4/sdkconfig

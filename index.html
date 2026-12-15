@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digitus · Glove Simulator</title>
+<link rel="stylesheet" href="sim/style.css">
+<header><strong><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4"><path d="M4 18v5m6-13v16m6-21v19m6-16v12m6-6v3"/></svg>Digitus</strong><span class="version">GLOVE V2</span><div class="models" role="group" aria-label="Hand model"><button id="glove" aria-pressed="true">Glove</button><button id="human" aria-pressed="false">Human hand</button><button id="robot" aria-pressed="false">Robot</button></div><a href="ulanish.html">Wiring guide ↗</a></header>
+<main>
+<section>
+<div class="heading"><small><i></i> SIMULATION</small><h1>Left hand</h1><span id="palm-angle">Palm · 0°</span></div>
+<div id="scene"></div>
+<button id="center" title="Reset view" aria-label="Reset view"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="4"/></svg></button>
+<div class="hint">↔ &nbsp; Drag to rotate</div>
+<div class="poses"><button data-pose="0">Open</button><button data-pose="1">Fist</button><button data-pose="2">Point</button><button data-pose="3">Victory</button></div>
+</section>
+<aside>
+<div class="connection"><button id="usb">Connect USB</button><span id="connection" role="status">ESP32-S3</span></div>
+<div class="top"><h2>Fingers</h2><button id="reset" title="Reset all angles">↺ &nbsp;Reset</button></div>
+<div id="controls"></div>
+<button id="play">▶ &nbsp; Play animation</button>
+<div id="sensor-details">
+<div class="info"><small>VIRTUAL SENSORS</small><div><i></i> MPU6500 <span>4</span></div><div><i class="blue"></i> MPU6050 <span>2</span></div></div>
+<p>Each finger has one sensor. The sensor on the back of the hand tracks palm rotation. Joint angles are estimates.</p>
+</div>
+<div id="robot-mechanism" hidden>
+<div class="mechanism-top"><h3>Finger mechanism</h3><select id="robot-finger" aria-label="Finger shown in diagram"></select></div>
+<canvas id="robot-diagram" width="600" height="300" role="img" aria-label="The servo winds the tendon to bend the finger. A spring straightens it."></canvas>
+<div class="mechanism-legend"><span><i></i>Tendon</span><span><i></i>Return spring</span></div>
+<dl class="mechanism-values">
+<div><dt>Servo angle</dt><dd id="servo-angle">0°</dd></div>
+<div><dt>Tendon travel</dt><dd id="tendon-travel">0.0 mm</dd></div>
+<div><dt>Joint angles</dt><dd id="joint-angles">0° / 0° / 0°</dd></div>
+</dl>
+<p>At 70°, the fingers close and the thumb turns across the palm. The return spring straightens the finger as the tendon slackens.</p>
+<p><a href="print/index.html">Printable fingers and 3D simulation ↗</a></p>
+</div>
+</aside>
+</main>
+<script src="sim/glove.js?v=d0aaf491"></script>
+</html>
